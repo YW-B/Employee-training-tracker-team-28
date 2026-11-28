@@ -1,0 +1,17 @@
+{
+  "id": "T07",
+  "scenario": "Employee calls S2 PATCH /api/certificates/{id}/verify (manager only)",
+  "steps": [
+    {
+      "request": "PATCH /api/certificates/99999999-0000-4000-8000-000000000001/verify",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Your role is not allowed to do this"
+        }
+      }
+    }
+  ]
+}

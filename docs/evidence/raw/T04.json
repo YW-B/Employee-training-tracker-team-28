@@ -1,0 +1,39 @@
+{
+  "id": "T04",
+  "scenario": "Expired real access token (older than 15 minutes) on S1, S2 and S3",
+  "steps": [
+    {
+      "request": "GET /api/assignments/me",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Token expired"
+        }
+      }
+    },
+    {
+      "request": "GET /api/certificates/me",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Token expired"
+        }
+      }
+    },
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/summary",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Token expired"
+        }
+      }
+    }
+  ]
+}

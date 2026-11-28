@@ -1,0 +1,17 @@
+{
+  "id": "T02",
+  "scenario": "No token on S2 GET /api/certificates/me",
+  "steps": [
+    {
+      "request": "GET /api/certificates/me",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Missing or malformed Authorization header"
+        }
+      }
+    }
+  ]
+}

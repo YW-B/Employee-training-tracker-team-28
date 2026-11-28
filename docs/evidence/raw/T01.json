@@ -1,0 +1,17 @@
+{
+  "id": "T01",
+  "scenario": "No token on S1 GET /api/assignments/me",
+  "steps": [
+    {
+      "request": "GET /api/assignments/me",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Missing or malformed Authorization header"
+        }
+      }
+    }
+  ]
+}

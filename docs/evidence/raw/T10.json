@@ -1,0 +1,125 @@
+{
+  "id": "T10",
+  "scenario": "IDOR: employee Sara reads employee Ahmed's profile (S1) and one of his certificates (S2)",
+  "steps": [
+    {
+      "request": "GET /api/employees/20000000-0000-4000-8000-000000000002",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "You may only see your own profile or your team members"
+        }
+      }
+    },
+    {
+      "request": "GET /api/certificates?teamId=10000000-0000-4000-8000-000000000001",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": [
+        {
+          "id": "8c671253-ee33-4c03-8447-bd940e158d68",
+          "employeeId": "20000000-0000-4000-8000-000000000003",
+          "trainingId": "5118b08d-ae53-49eb-a4ca-282cc72cd99f",
+          "title": "Newman E2E certificate",
+          "issuer": "Newman Test Institute",
+          "certificateNumber": null,
+          "issueDate": "2026-11-28",
+          "expiryDate": "2027-11-28",
+          "reviewStatus": "Verified",
+          "validity": "Valid",
+          "mimeType": "application/pdf",
+          "sizeBytes": 603,
+          "uploadedAt": "2026-11-28T15:19:21.208Z",
+          "verifiedBy": "20000000-0000-4000-8000-000000000001",
+          "verifiedAt": "2026-11-28T15:19:21.413Z",
+          "rejectReason": null
+        },
+        {
+          "id": "797cde99-c108-452e-93b8-aba25d693957",
+          "employeeId": "20000000-0000-4000-8000-000000000002",
+          "trainingId": "a6041b80-dca0-4ae6-b9b2-465a34881de4",
+          "title": "Ahmed Cybersec",
+          "issuer": "Abkhn Security",
+          "certificateNumber": null,
+          "issueDate": "2002-02-11",
+          "expiryDate": "2027-02-01",
+          "reviewStatus": "Verified",
+          "validity": "Valid",
+          "mimeType": "application/pdf",
+          "sizeBytes": 775497,
+          "uploadedAt": "2026-11-28T15:05:14.568Z",
+          "verifiedBy": "20000000-0000-4000-8000-000000000001",
+          "verifiedAt": "2026-11-28T15:05:59.727Z",
+          "rejectReason": null
+        },
+        {
+          "id": "b1ea3477-8ea3-41e2-a97d-e315f9835967",
+          "employeeId": "20000000-0000-4000-8000-000000000001",
+          "trainingId": "a6041b80-dca0-4ae6-b9b2-465a34881de4",
+          "title": "BUE Cert",
+          "issuer": "BUE",
+          "certificateNumber": "123",
+          "issueDate": "0202-11-11",
+          "expiryDate": "2022-11-11",
+          "reviewStatus": "Pending",
+          "validity": "Expired",
+          "mimeType": "image/png",
+          "sizeBytes": 60091,
+          "uploadedAt": "2026-11-28T14:57:15.367Z",
+          "verifiedBy": null,
+          "verifiedAt": null,
+          "rejectReason": null
+        },
+        {
+          "id": "50000000-0000-4000-8000-000000000001",
+          "employeeId": "20000000-0000-4000-8000-000000000003",
+          "trainingId": "30000000-0000-4000-8000-000000000001",
+          "title": "Fire Safety Certificate",
+          "issuer": "Seed Training Institute",
+          "certificateNumber": "FS-1001",
+          "issueDate": "2026-09-24",
+          "expiryDate": "2027-09-24",
+          "reviewStatus": "Verified",
+          "validity": "Valid",
+          "mimeType": "application/pdf",
+          "sizeBytes": 120000,
+          "uploadedAt": "2026-09-24T10:00:00.000Z",
+          "verifiedBy": "20000000-0000-4000-8000-000000000001",
+          "verifiedAt": "2026-09-25T11:00:00.000Z",
+          "rejectReason": null
+        },
+        {
+          "id": "50000000-0000-4000-8000-000000000002",
+          "employeeId": "20000000-0000-4000-8000-000000000004",
+          "trainingId": "30000000-0000-4000-8000-000000000005",
+          "title": "Forklift Licence",
+          "issuer": "Seed Training Institute",
+          "certificateNumber": "FL-2002",
+          "issueDate": "2023-12-09",
+          "expiryDate": "2026-12-08",
+          "reviewStatus": "Verified",
+          "validity": "Expiring soon",
+          "mimeType": "application/pdf",
+          "sizeBytes": 120000,
+          "uploadedAt": "2023-12-09T10:00:00.000Z",
+          "verifiedBy": "20000000-0000-4000-8000-000000000001",
+          "verifiedAt": "2023-12-10T11:00:00.000Z",
+          "rejectReason": null
+        }
+      ]
+    },
+    {
+      "request": "GET /api/certificates/797cde99-c108-452e-93b8-aba25d693957",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "You are not allowed to access this certificate"
+        }
+      }
+    }
+  ]
+}

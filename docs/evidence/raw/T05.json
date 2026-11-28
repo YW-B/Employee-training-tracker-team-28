@@ -1,0 +1,28 @@
+{
+  "id": "T05",
+  "scenario": "Tampered token (Employee changes his group to Manager, signature kept) and an unsigned \"alg: none\" token on S3",
+  "steps": [
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/summary",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Invalid token signature"
+        }
+      }
+    },
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/summary",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Missing or malformed Authorization header"
+        }
+      }
+    }
+  ]
+}

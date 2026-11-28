@@ -1,0 +1,24 @@
+{
+  "id": "T12",
+  "scenario": "SQL injection string in query parameters (S1 trainings category, S3 report category)",
+  "steps": [
+    {
+      "request": "GET /api/trainings?category='%20OR%20'1'%3D'1'%20--",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": []
+    },
+    {
+      "request": "GET /api/reports/teams/10000000-0000-4000-8000-000000000001?category='%20OR%20'1'%3D'1'%20--",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": {
+        "reportRunId": "0195174c-a6ea-4124-a47d-b26df75764b9",
+        "teamId": "10000000-0000-4000-8000-000000000001",
+        "category": "' OR '1'='1' --",
+        "generatedAt": "2026-11-28T15:31:12.300Z",
+        "rows": []
+      }
+    }
+  ]
+}

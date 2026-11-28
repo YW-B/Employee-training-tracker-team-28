@@ -1,0 +1,47 @@
+{
+  "id": "T16",
+  "scenario": "CSV formula injection: a training named =HYPERLINK(...) in the S3 CSV export",
+  "steps": [
+    {
+      "request": "POST /api/trainings",
+      "withToken": "[REDACTED]",
+      "status": 201,
+      "body": {
+        "id": "289820a1-4bae-4113-b28d-15a59f0b3002",
+        "name": "=HYPERLINK(\"http://evil.example\",\"x\") 1795879872615",
+        "category": "SecTest",
+        "requiresCertificate": false,
+        "validityMonths": null,
+        "createdBy": "20000000-0000-4000-8000-000000000001",
+        "createdAt": "2026-11-28T15:31:12.622Z"
+      }
+    },
+    {
+      "request": "POST /api/assignments",
+      "withToken": "[REDACTED]",
+      "status": 201,
+      "body": {
+        "id": "08e050f7-585a-4d05-ba3b-523c137ad9b6",
+        "employeeId": "20000000-0000-4000-8000-000000000003",
+        "employeeName": "Sara Mahmoud",
+        "trainingId": "289820a1-4bae-4113-b28d-15a59f0b3002",
+        "trainingName": "=HYPERLINK(\"http://evil.example\",\"x\") 1795879872615",
+        "category": "SecTest",
+        "requiresCertificate": false,
+        "assignedBy": "20000000-0000-4000-8000-000000000001",
+        "assignedAt": "2026-11-28T15:31:12.633Z",
+        "dueDate": "2027-12-31",
+        "completedAt": null,
+        "status": "Assigned",
+        "daysOverdue": 0,
+        "renewalOfId": null
+      }
+    },
+    {
+      "request": "GET /api/reports/teams/10000000-0000-4000-8000-000000000001/export?category=SecTest",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": "Employee,Training,Category,Assignment status,Due date,Certificate status,Compliance\r\nSara Mahmoud,\"'=HYPERLINK(\"\"http://evil.example\"\",\"\"x\"\") 1795877103255\",SecTest,Assigned,2027-12-31,Not required,Compliant\r\nSara Mahmoud,\"'=HYPERLINK(\"\"http://evil.example\"\",\"\"x\"\") 1795877491089\",SecTest,Assigned,20"
+    }
+  ]
+}

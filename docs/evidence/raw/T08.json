@@ -1,0 +1,17 @@
+{
+  "id": "T08",
+  "scenario": "Employee calls S3 GET /api/dashboard/teams/{Operations}/summary (manager only)",
+  "steps": [
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/summary",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Your role is not allowed to do this"
+        }
+      }
+    }
+  ]
+}
