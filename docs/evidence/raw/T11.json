@@ -1,0 +1,51 @@
+{
+  "id": "T11",
+  "scenario": "Invalid input: past dueDate (S1), executable renamed to .pdf (S2), bad ?status= (S3)",
+  "steps": [
+    {
+      "request": "POST /api/assignments",
+      "withToken": "[REDACTED]",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "dueDate must be today or later",
+          "details": [
+            {
+              "field": "dueDate",
+              "issue": "in the past"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": "POST /api/certificates",
+      "withToken": "[REDACTED]",
+      "status": 415,
+      "body": {
+        "error": {
+          "code": "UNSUPPORTED_MEDIA_TYPE",
+          "message": "Only PDF, JPEG and PNG files are allowed"
+        }
+      }
+    },
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/employees?status=late",
+      "withToken": "[REDACTED]",
+      "status": 400,
+      "body": {
+        "error": {
+          "code": "VALIDATION_ERROR",
+          "message": "status must be compliant or non-compliant",
+          "details": [
+            {
+              "field": "status",
+              "issue": "invalid value"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

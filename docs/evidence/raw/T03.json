@@ -1,0 +1,17 @@
+{
+  "id": "T03",
+  "scenario": "No token on S3 GET /api/dashboard/teams/{Operations}/summary",
+  "steps": [
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/summary",
+      "withToken": "[REDACTED]",
+      "status": 401,
+      "body": {
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Missing or malformed Authorization header"
+        }
+      }
+    }
+  ]
+}

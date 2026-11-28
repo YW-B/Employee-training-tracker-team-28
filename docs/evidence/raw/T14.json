@@ -1,0 +1,5 @@
+{
+  "id": "T14",
+  "scenario": "Secret exposure review of every tracked file (scripts/secret_review.js)",
+  "steps": []
+}

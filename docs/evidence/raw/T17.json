@@ -1,0 +1,12 @@
+{
+  "id": "T17",
+  "scenario": "Transport: HTTP is redirected to HTTPS; security headers on the website",
+  "steps": [
+    {
+      "request": "GET /index.html",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": "<!DOCTYPE html>\n<!-- EN: Sign-in page (Cognito e-mail + password, then the MFA code if Cognito asks for one).\n     Franco: Page el login (email + password b Cognito, ba3den code el MFA law Cognito talabo). -->\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"color-scheme\" content=\"ligh"
+    }
+  ]
+}

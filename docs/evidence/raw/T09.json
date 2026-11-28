@@ -1,0 +1,28 @@
+{
+  "id": "T09",
+  "scenario": "Manager of Laboratory asks for Operations' dashboard and report (S3)",
+  "steps": [
+    {
+      "request": "GET /api/dashboard/teams/10000000-0000-4000-8000-000000000001/summary",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "You are not the manager of this team"
+        }
+      }
+    },
+    {
+      "request": "GET /api/reports/teams/10000000-0000-4000-8000-000000000001",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "You are not the manager of this team"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "T06",
+  "scenario": "Employee calls S1 POST /api/assignments (manager only)",
+  "steps": [
+    {
+      "request": "POST /api/assignments",
+      "withToken": "[REDACTED]",
+      "status": 403,
+      "body": {
+        "error": {
+          "code": "FORBIDDEN",
+          "message": "Your role is not allowed to do this"
+        }
+      }
+    }
+  ]
+}

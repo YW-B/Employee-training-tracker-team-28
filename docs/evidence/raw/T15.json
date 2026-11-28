@@ -1,0 +1,46 @@
+{
+  "id": "T15",
+  "scenario": "Direct storage access without a pre-signed URL; the download URL is signed and short-lived",
+  "steps": [
+    {
+      "request": "GET /certificates/",
+      "withToken": "[REDACTED]",
+      "status": 404,
+      "body": "<html>\r\n<head><title>404 Not Found</title></head>\r\n<body>\r\n<center><h1>404 Not Found</h1></center>\r\n<hr><center>nginx</center>\r\n</body>\r\n</html>\r\n"
+    },
+    {
+      "request": "GET /api/certificates/me",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": [
+        {
+          "id": "797cde99-c108-452e-93b8-aba25d693957",
+          "employeeId": "20000000-0000-4000-8000-000000000002",
+          "trainingId": "a6041b80-dca0-4ae6-b9b2-465a34881de4",
+          "title": "Ahmed Cybersec",
+          "issuer": "Abkhn Security",
+          "certificateNumber": null,
+          "issueDate": "2002-02-11",
+          "expiryDate": "2027-02-01",
+          "reviewStatus": "Verified",
+          "validity": "Valid",
+          "mimeType": "application/pdf",
+          "sizeBytes": 775497,
+          "uploadedAt": "2026-11-28T15:05:14.568Z",
+          "verifiedBy": "20000000-0000-4000-8000-000000000001",
+          "verifiedAt": "2026-11-28T15:05:59.727Z",
+          "rejectReason": null
+        }
+      ]
+    },
+    {
+      "request": "GET /api/certificates/797cde99-c108-452e-93b8-aba25d693957/download",
+      "withToken": "[REDACTED]",
+      "status": 200,
+      "body": {
+        "url": "http://localhost:4566/certificates/certificates/1fef0fc0-5b8b-4158-89db-4b00f0c3b235?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=test%2F20261128%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261128T153112Z&X-Amz-Expires=300&X-Amz-Signature=e5d07fe5942c98088088fdc456d240e6d2a879a1d53243cffcf78f1ce0436a20&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22certificate-797cde99-c108-452e-93b8-aba25d693957.pdf%22&response-content-type=application%2Fpdf&x-amz-checksum-mode=ENABLED&x-id=GetObject",
+        "expiresInSeconds": 300
+      }
+    }
+  ]
+}
